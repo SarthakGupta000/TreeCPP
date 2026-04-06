@@ -15,6 +15,8 @@ class Node {
     void addChild(Node *child);
 
     void rmChild(int val);
+
+    int dfs(int key);
 };
 
 void Node::addChild(Node *child) {
@@ -32,4 +34,27 @@ void Node::rmChild(int val) {
             return;
         }
     }
+}
+
+int Node::dfs(int key) {
+    if (data == key) {
+        return 1;
+    }
+    int sum = 0;
+    for (int i = 0; i < MAX; i++) {
+        if (arr[i] != nullptr) {
+            sum++;
+        }
+    }
+    if (sum == 0) {
+        return 0;
+    }
+    for (int x = 0; x < MAX; x++) {
+        if (arr[x] != nullptr) {
+            if (arr[x]->dfs(key) == 1) {
+                return 1;
+            }
+        }
+    }
+    return 0;
 }
