@@ -12,20 +12,24 @@ class Node {
         }
     }
 
-    void addChild(Node *child) {
-        for (int i = 0; i < MAX; i++) {
-            if (arr[i] == nullptr) {
-                arr[i] = child;
-            }
-        }
-    }
+    void addChild(Node *child);
 
-    void rmChild(int val) {
-        for (int i = 0; i < MAX; i++) {
-            if (arr[i]->data == val) {
-                arr[i] = nullptr;
-                return;
-            }
+    void rmChild(int val);
+};
+
+void Node::addChild(Node *child) {
+    for (int i = 0; i < MAX; i++) {
+        if (arr[i] == nullptr) {
+            arr[i] = child;
         }
     }
-};
+}
+
+void Node::rmChild(int val) {
+    for (int i = 0; i < MAX; i++) {
+        if (arr[i]->data == val) {
+            arr[i] = nullptr;
+            return;
+        }
+    }
+}
