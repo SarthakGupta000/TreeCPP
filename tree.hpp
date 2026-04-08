@@ -21,8 +21,9 @@ class Node {
 
 void Node::addChild(Node *child) {
     for (int i = 0; i < MAX; i++) {
-        if (arr[i] == nullptr) {
+        if (!arr[i]) {
             arr[i] = child;
+            return;
         }
     }
 }
